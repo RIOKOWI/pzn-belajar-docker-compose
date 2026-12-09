@@ -44,3 +44,16 @@ PS C:\Users\owi\pzn-belajar-docker-compose\container>
 PS C:\Users\owi\pzn-belajar-docker-compose\container> docker compose ps  
 NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
 
+
+# HAPUS CONTAINER
+PS C:\Users\owi\pzn-belajar-docker-compose\container> docker compose down   
+[+] down 3/3
+ ✔ Container nginx-example   Removed                                                           0.1s ✔ Container nginx-example2  Removed                                                           0.0s
+ ✔ Network container_default Removed                                                           0.3sPS C:\Users\owi\pzn-belajar-docker-compose\container> docker container ps -a
+CONTAINER ID   IMAGE                COMMAND                  CREATED        STATUS                    PORTS     NAMES
+11ba48bc1ea4   stockflow-frontend   "/docker-entrypoint.…"   2 weeks ago    Exited (0) 2 days ago               stockflow-frontend
+f80f0a65d932   stockflow-backend    "/bin/sh -c '/bin/mi…"   2 weeks ago    Exited (0) 2 days ago               stockflow-backend
+80b5e1344787   postgres:17          "docker-entrypoint.s…"   2 weeks ago    Exited (0) 2 days ago               stockflow-postgres
+75d195e16ed8   redis                "docker-entrypoint.s…"   6 months ago   Exited (0) 6 months ago             determined_mcnulty
+38ca20289d19   redis                "docker-entrypoint.s…"   6 months ago   Exited (0) 2 days ago               redis
+PS C:\Users\owi\pzn-belajar-docker-compose\container> 
