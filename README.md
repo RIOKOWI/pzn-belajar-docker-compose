@@ -88,3 +88,22 @@ contoh di file :
 - [script.sh](script.sh)
 
 ---
+
+# Menjalankan Container
+## Menjalankan Container
+
+- Setelah membuat Container, Container tidak akan berjalan otomatis
+- Kita harus menjalankannya secara manual, bisa menggunakan perintah docker container start, atau bisa menggunakan Docker Compose
+- Untuk menggunakan Docker Compose, kita bisa gunakan perintah docker compose start
+
+## Kode : Menjalankan Container
+```
+docker compose start
+```
+
+contoh di file :
+- [container\docker-compose.yaml](container\docker-compose.yaml)
+- [script.sh](script.sh)
+
+
+---
