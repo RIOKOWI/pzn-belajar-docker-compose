@@ -33,3 +33,14 @@ NAME             IMAGE          COMMAND                  SERVICE          CREATE
 nginx-example    nginx:latest   "/docker-entrypoint.…"   nginx-example    16 minutes ago   Up 8 minutes   80/tcp
 nginx-example2   nginx:latest   "/docker-entrypoint.…"   nginx-example2   15 minutes ago   Up 8 minutes   80/tcp
 PS C:\Users\owi\pzn-belajar-docker-compose\container> 
+
+
+# STOP CONTAINER 
+PS C:\Users\owi\pzn-belajar-docker-compose\container> 
+                                                      docker compose stop
+[+] stop 2/2
+ ✔ Container nginx-example  Stopped                                                            0.4s
+ ✔ Container nginx-example2 Stopped      
+PS C:\Users\owi\pzn-belajar-docker-compose\container> docker compose ps  
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+

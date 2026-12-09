@@ -125,3 +125,18 @@ contoh di file :
 - [script.sh](script.sh)
 
 ---
+
+# Menghentikan Container
+## Menghentikan Container
+
+- Untuk menghentikan Container, kita bisa menggunakan perintah :
+```
+docker compose stop
+```
+- Menghentikan Container hanya men-stop Container, tidak akan menghapus Container nya
+
+
+contoh di file :
+- [script.sh](script.sh)
+
+---
