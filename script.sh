@@ -49,11 +49,25 @@ NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
 PS C:\Users\owi\pzn-belajar-docker-compose\container> docker compose down   
 [+] down 3/3
  ✔ Container nginx-example   Removed                                                           0.1s ✔ Container nginx-example2  Removed                                                           0.0s
- ✔ Network container_default Removed                                                           0.3sPS C:\Users\owi\pzn-belajar-docker-compose\container> docker container ps -a
+ ✔ Network container_default Removed {VOLUME DAN NETWORK IKUT            TERHAPUS}                                                        0.3sPS C:\Users\owi\pzn-belajar-docker-compose\container> docker container ps -a
 CONTAINER ID   IMAGE                COMMAND                  CREATED        STATUS                    PORTS     NAMES
 11ba48bc1ea4   stockflow-frontend   "/docker-entrypoint.…"   2 weeks ago    Exited (0) 2 days ago               stockflow-frontend
 f80f0a65d932   stockflow-backend    "/bin/sh -c '/bin/mi…"   2 weeks ago    Exited (0) 2 days ago               stockflow-backend
 80b5e1344787   postgres:17          "docker-entrypoint.s…"   2 weeks ago    Exited (0) 2 days ago               stockflow-postgres
 75d195e16ed8   redis                "docker-entrypoint.s…"   6 months ago   Exited (0) 6 months ago             determined_mcnulty
 38ca20289d19   redis                "docker-entrypoint.s…"   6 months ago   Exited (0) 2 days ago               redis
+PS C:\Users\owi\pzn-belajar-docker-compose\container> 
+
+
+# PROJECT NAME
+PS C:\Users\owi\pzn-belajar-docker-compose\container> docker compose create
+[+] create 3/3
+ ✔ Network container_default Created                                                           0.2s
+ ✔ Container nginx-example2  Created                                                           0.5s
+ ✔ Container nginx-example   Created                                                           0.5sPS C:\Users\owi\pzn-belajar-docker-compose\container> docker compose start
+[+] start 2/2
+ ✔ Container nginx-example2 Started                                                            0.5s
+ ✔ Container nginx-example  Started                                                            0.9sPS C:\Users\owi\pzn-belajar-docker-compose\container> docker compose ls
+NAME                STATUS              CONFIG FILES
+container           running(2)          C:\Users\owi\pzn-belajar-docker-compose\container\docker-compose.yaml {INI NAMA PROEJCT NAME NYA}
 PS C:\Users\owi\pzn-belajar-docker-compose\container> 
