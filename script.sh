@@ -86,3 +86,21 @@ PS C:\Users\owi\pzn-belajar-docker-compose\services> docker compose create
  ✔ Container nginx-example  Started                                                            0.4s
  ✔ Container alpine-example Started                                                            1.0sPS C:\Users\owi\pzn-belajar-docker-compose\services> 
 
+
+
+# PORTS
+
+PS C:\Users\owi\pzn-belajar-docker-compose\ports> docker compose create
+[+] create 3/3
+ ✔ Network ports_default Created                                                               0.1s
+ ✔ Container nginx-port2 Created                                                               0.4s
+ ✔ Container nginx-port1 Created                                                               0.4sPS 
+PS C:\Users\owi\pzn-belajar-docker-compose\ports> docker compose start 
+[+] start 2/2
+ ✔ Container nginx-port2 Started                                                               0.4s
+ ✔ Container nginx-port1 Started                                                               0.7sPS 
+C:\Users\owi\pzn-belajar-docker-compose\ports> docker compose ps    
+NAME          IMAGE          COMMAND                  SERVICE       CREATED          STATUS         PORTS
+nginx-port1   nginx:latest   "/docker-entrypoint.…"   nginx-port1   12 seconds ago   Up 2 seconds   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+nginx-port2   nginx:latest   "/docker-entrypoint.…"   nginx-port2   12 seconds ago   Up 3 seconds   0.0.0.0:8081->80/tcp, [::]:8081->80/tcp
+PS C:\Users\owi\pzn-belajar-docker-compose\ports> 

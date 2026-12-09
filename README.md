@@ -203,3 +203,30 @@ contoh di file :
 - [script.sh](script.sh)
 
 ---
+
+
+# Port
+## Port
+- Saat membuat Container, kita bisa mengekspose port di Container keluar menggunakan Port Forwarding
+- Kita juga bisa melakukan hal tersebut di konfigurasi file Docker Compose dengan menggunakan attribute ports
+- Attribute ports berisi array object port
+- https://docs.docker.com/compose/compose-file/compose-file-v3/#ports 
+
+
+## Short Syntax
+- Saat menentukan port, kita bisa gunakan dua cara, pertama adalah short sytax, yang berisi string port HOST:CONTAINER
+- Misal “8080:80”, artinya kita akan menggunakan port 8080 di Host untuk di forward ke port 80 di Container
+
+
+## Long Syntax
+- Sedangkan untuk long syntax, kita bisa buat dalam bentuk object yang berisi :
+- target: Port di dalam container
+- published: Port yang digunakan di host
+- protocol: Protocol port (tcp atau udp)
+- mode: host untuk port di tiap Node, atau ingress untuk swarm mode. Karena kita tidak menggunakan docker swarm, jadi kita cukup gunakan nilai host
+
+contoh di file :
+- [script.sh](script.sh)
+- [ports\docker-compose.yaml](ports\docker-compose.yaml)
+
+---
