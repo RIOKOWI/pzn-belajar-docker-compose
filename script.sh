@@ -71,3 +71,18 @@ PS C:\Users\owi\pzn-belajar-docker-compose\container> docker compose create
 NAME                STATUS              CONFIG FILES
 container           running(2)          C:\Users\owi\pzn-belajar-docker-compose\container\docker-compose.yaml {INI NAMA PROEJCT NAME NYA}
 PS C:\Users\owi\pzn-belajar-docker-compose\container> 
+
+
+
+# SERVICES
+
+PS C:\Users\owi\pzn-belajar-docker-compose> cd services        
+PS C:\Users\owi\pzn-belajar-docker-compose\services> docker compose create
+[+] create 5/5
+ ✔ Image alpine:3           Pulled                                                             2.9s ✔ Network services_default Created                                                            0.1s
+ ✔ Container nginx-example  Created                                                            0.1s
+ ✔ Container alpine-example Created                                                            0.1sPS C:\Users\owi\pzn-belajar-docker-compose\services> docker compose start 
+[+] start 2/2
+ ✔ Container nginx-example  Started                                                            0.4s
+ ✔ Container alpine-example Started                                                            1.0sPS C:\Users\owi\pzn-belajar-docker-compose\services> 
+

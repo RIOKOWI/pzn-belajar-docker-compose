@@ -1,0 +1,7 @@
+services: # sebenarnya ini container
+  nginx-example:
+    image: nginx:latest
+    container_name: nginx-example # samain aja dengan yang membungkus
+  alpine-example:
+    image: alpine:3
+    container_name: alpine-example # samain aja dengan yang membungkus

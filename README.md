@@ -171,9 +171,23 @@ docker compose ls
 ```
 
 
-
 contoh di file :
 - [script.sh](script.sh)
 
 ---
 
+
+
+# Service
+## Service
+
+- Dalam konfigurasi Docker Compose, container disimpan dalam konfigurasi bernama services
+- Kita bisa menambahkan satu atau lebih services dalam konfigurasi file nya
+- [https://docs.docker.com/compose/compose-file/compose-file-v3/#service-configuration-reference](https://docs.docker.com/compose/compose-file/compose-file-v3/#service-configuration-reference)
+
+
+contoh di file :
+- [script.sh](script.sh)
+- [services\docker-compose.yaml](services\docker-compose.yaml)
+
+---
