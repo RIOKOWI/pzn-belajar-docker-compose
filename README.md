@@ -14,7 +14,7 @@
 # Pengenalan Docker Compose
 ## Pengenalan Docker Compose
 - Docker Compose adalah tool yang digunakan untuk mendefinisikan dan menjalankan multiple Docker Container secara sekaligus
-- Dengan menggunakan Docker Compose, kita bisa menggunakan fiile YAML untuk melakukan konfigurasi Docker Container nya
+- Dengan menggunakan Docker Compose, kita bisa menggunakan file YAML untuk melakukan konfigurasi Docker Container nya
 - Lalu dengan sebuah perintah, kita bisa membuat semua Docker Container dan menjalankannya sekaligus dari file konfigurasi tersebut
 - Dengan begitu, kita tidak perlu lagi mengetikan perintah docker create secara manual ketika ingin membuat Docker Container
 
@@ -31,3 +31,23 @@
 
 ---
 
+# Configuration File
+## Configuration File
+- Docker Compose menyimpan konfigurasi nya dalam bentuk file YAML : [https://yaml.org/](https://yaml.org/)
+- File YAML mirip JSON, namun lebih sederhana
+- Biasanya file konfigurasinya disimpan dalam file bernama docker-compose.yaml
+- Seperti yang dibahas di awal, nama project secara default akan menggunakan nama folder lokasi docker-compose.yaml tersebut berada
+
+
+## Versi Konfigurasi
+- Saat video ini dibuat, sekarang konfigurasi Docker Compose masih menggunakan versi 3.x
+- Kita bisa lihat versi terbaru di halaman ini :
+- [https://docs.docker.com/compose/compose-file/compose-file-v3/](https://docs.docker.com/compose/compose-file/compose-file-v3/)
+- Ingat ini adalah versi konfigurasi file, bukan versi aplikasi Docker Compose
+- docker compose modern tidak perlu menulis versi lagi di docker-compose.yaml
+
+
+contoh di file :
+- [docker-compose.yaml](docker-compose.yaml)
+
+---
