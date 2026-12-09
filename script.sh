@@ -26,3 +26,10 @@ CONTAINER ID   IMAGE                COMMAND                  CREATED         STA
 0c4896425b08   nginx:latest         "/docker-entrypoint.…"   8 minutes ago   Up About a minute         80/tcp    nginx-example2
 65f29e6b3ddb   nginx:latest         "/docker-entrypoint.…"   8 minutes ago   Up About a minute         80/tcp    nginx-example
 
+
+# MELIHAT CONTAINER
+PS C:\Users\owi\pzn-belajar-docker-compose\container> docker compose ps
+NAME             IMAGE          COMMAND                  SERVICE          CREATED          STATUS         PORTS
+nginx-example    nginx:latest   "/docker-entrypoint.…"   nginx-example    16 minutes ago   Up 8 minutes   80/tcp
+nginx-example2   nginx:latest   "/docker-entrypoint.…"   nginx-example2   15 minutes ago   Up 8 minutes   80/tcp
+PS C:\Users\owi\pzn-belajar-docker-compose\container> 

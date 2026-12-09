@@ -102,8 +102,26 @@ docker compose start
 ```
 
 contoh di file :
-- [container\docker-compose.yaml](container\docker-compose.yaml)
 - [script.sh](script.sh)
 
+
+---
+
+## Melihat Container
+## Melihat Container
+
+Biasanya, saat kita ingin melihat Container, kita biasanya gunakan perintah docker container ls
+Namun menggunakan perintah itu, akan melihatkan semua container, baik itu yang dibuat oleh Docker Compose, atau dibuat manual
+Jika kita ingin melihat status Container yang hanya terdapat di konfigurasi file Docker Compose, kita bisa gunakan perintah :
+docker compose ps
+
+
+## Kode : Melihat Container
+```
+docker compose ps
+```
+
+contoh di file :
+- [script.sh](script.sh)
 
 ---
