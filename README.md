@@ -67,3 +67,24 @@ contoh di file :
 - [yaml\user.yaml](yaml\user.yaml)
 
 ---
+
+# Membuat Container
+## Membuat Konfigurasi Container
+- Sebelumnya untuk membuat container, kita selalu menggunakan perintah docker create
+- Namun sekarang kita bisa buat container hanya menggunakan configuration file di Docker Compose
+- Pada file yaml, kita bisa tambahkan bagian services untuk menentukan container-nya
+- Dalam service tersebut, kita bisa tentukan container name dan image untuk docker container yang akan kita buat
+
+
+## Membuat Container
+- Setelah membuat konfigurasi file, Container tidak langsung jadi, kita harus membuatnya dengan menggunakan Docker Compose, yaitu dengan perintah :
+```
+docker compose create
+```
+
+
+contoh di file :
+- [container\docker-compose.yaml](container\docker-compose.yaml)
+- [script.sh](script.sh)
+
+---
