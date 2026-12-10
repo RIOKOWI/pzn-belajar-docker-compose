@@ -9,7 +9,7 @@ services:
       MONGO_INITDB_ROOT_PASSWORD: achyar # set root password mongo db
       MONGO_INITDB_DATABASE: ncok # set nama db mongodb
     volumes: # short syntax
-      - "./data-mongo1:/data/db" # menyimpan isi folder /data/db(source dari container) mongo db ke folder volumes kita ./data-mongo1(host laptop kita)
+      - "./data-mongo1:/data/db" # menyimpan isi folder /data/db(source dari container) mongo db ke folder bind kita ./data-mongo1(host laptop kita)
   mongo2:
     image: mongo:latest
     container_name: mongo2

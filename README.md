@@ -341,3 +341,31 @@ contoh di file :
 
 ---
 
+
+# Volume
+## Volume
+
+- Docker Compose juga tidak hanya bisa digunakan untuk membuat container, tapi bisa juga digunakan untuk membuat volume
+- Kita bisa menggunakan attribute volumes pada konfigurasi file
+- [https://docs.docker.com/compose/compose-file/compose-file-v3/#volume-configuration-reference](https://docs.docker.com/compose/compose-file/compose-file-v3/#volume-configuration-reference)
+
+## Menggunakan Volume
+- Untuk menggunakan Volume, kita gunakan seperti menggunakan bind mount, dengan ketentuan :
+- Pada short sytax, kita bisa ganti SOURCE dengan nama volume
+- Pada long syntax, kita bisa ganti type menjadi volume, dan source menjadi nama volume
+
+## Menghapus Volume
+- Saat kita menggunakan perintah docker compose down, yang dihapus hanyalan Container dan Network saja
+- Volume tidak akan dihapus, hal ini agar jangan sampai kita tidak sengaja menghapus volume
+- Jika ingin menghapus volume, kita bisa lakukan manual dengan perintah docker volume rm nama-volume
+
+
+
+contoh di file :
+- [script.sh](script.sh)
+- [volumes\docker-compose.yaml](volumes\docker-compose.yaml)
+
+---
+
+
+

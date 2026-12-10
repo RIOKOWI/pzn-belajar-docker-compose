@@ -127,3 +127,80 @@ PS C:\Users\owi\pzn-belajar-docker-compose\bind-mount> docker compose create
  ✔ Container mongo1 Started                                                                    1.1sPS C:\Users\owi\pzn-belajar-docker-compose\bind-mount> 
 
 {CEK DI FOLDER bind-mount\data-mongo1 & bind-mount\data-mongo2}
+
+
+
+# VOLUMES
+PS C:\Users\owi\pzn-belajar-docker-compose\volumes> docker compose create
+{VOLUME SUDAH TERBUAT TAPI TIDAK ADA RESPONSE, KARNA VOLUME HARUS DIGUNAKAN OLEH CONTAINER}
+PS C:\Users\owi\pzn-belajar-docker-compose\volumes> 
+
+
+PS C:\Users\owi\pzn-belajar-docker-compose\volumes> docker compose create
+[+] create 5/5
+ ✔ Volume mongo-data2      Created                                                             0.0s ✔ Volume mongo-data1      Created                                                             0.0s ✔ Network volumes_default Created                                                             0.4s
+ ✔ Container mongo2        Created                                                             0.3s
+ ✔ Container mongo1        Created                                                             0.2sPS 
+{MEMBUAT VOLUME DULU LALU BUAT CONTAINER} 
+{JIKA KITA COMPOSE DOWN YANG DIHAPUS HANYA CONTAINER SAJA}
+C:\Users\owi\pzn-belajar-docker-compose\volumes> 
+
+PS C:\Users\owi\pzn-belajar-docker-compose\volumes> docker volume ls
+DRIVER    VOLUME NAME
+local     3fa15a2a1ea6f662ded9dfd498c07eb1f5804f508c0f98586dbb60046913cc27
+local     6e847682ab94a8ff2da85092ec6fdd979ee9793e7505d4d0833aa5871ddd444c
+local     65db854ff04d13ef7f1c0e1a8b10db46a2804a3a23fb9f16f44d66dd5aebeac9
+local     b50cebf0d09009b5447336ec89aecb246d2be3bba157a102b6d51a5f33d1fe8e
+local     c843aaf2c7e2f35e1fc77e800a9eb4c74eeb3935effcc9c5a2b79974e8691951
+local     cc21eef2346292bfb70d2fbe213f6f08449d1293c811c3aec748db42ab96a18c
+local     d28e32eef62328547694e63c63ce9fb189ebb03148c28a273421b53b9950f17f
+local     dae4752930f9c9e70dbe9f60bbe1b332974c05f4f23b2d7e85c10f681b51ea56
+local     e9fab4a9bced7ca411bc1db7526af8c04b6c765b961dc1c01eacf25bebd1df37
+local     e317a4c20866b8ddeeefecaa4556b2dda817d2b7af880ceb0ec9b02de1598ea8
+local     mongo-data1 {VOLUME YANG DIBUAT MASIH ADA SETELAH DOCKER COMPOSE DOWN}
+local     mongo-data2 {VOLUME YANG DIBUAT MASIH ADA SETELAH DOCKER COMPOSE DOWN}
+local     stockflow_postgres_data
+PS C:\Users\owi\pzn-belajar-docker-compose\volumes> 
+
+
+Users\owi\pzn-belajar-docker-compose\volumes> docker volume rm mongo-data1
+mongo-data1
+PS C:\Users\owi\pzn-belajar-docker-compose\volumes> docker volume rm mongo-data2
+mongo-data2
+PS C:\Users\owi\pzn-belajar-docker-compose\volumes> docker volume ls            
+DRIVER    VOLUME NAME
+local     3fa15a2a1ea6f662ded9dfd498c07eb1f5804f508c0f98586dbb60046913cc27
+local     6e847682ab94a8ff2da85092ec6fdd979ee9793e7505d4d0833aa5871ddd444c
+local     65db854ff04d13ef7f1c0e1a8b10db46a2804a3a23fb9f16f44d66dd5aebeac9
+local     b50cebf0d09009b5447336ec89aecb246d2be3bba157a102b6d51a5f33d1fe8e
+local     c843aaf2c7e2f35e1fc77e800a9eb4c74eeb3935effcc9c5a2b79974e8691951
+local     cc21eef2346292bfb70d2fbe213f6f08449d1293c811c3aec748db42ab96a18c
+local     d28e32eef62328547694e63c63ce9fb189ebb03148c28a273421b53b9950f17f
+local     dae4752930f9c9e70dbe9f60bbe1b332974c05f4f23b2d7e85c10f681b51ea56
+local     e9fab4a9bced7ca411bc1db7526af8c04b6c765b961dc1c01eacf25bebd1df37
+local     e317a4c20866b8ddeeefecaa4556b2dda817d2b7af880ceb0ec9b02de1598ea8
+local     stockflow_postgres_data
+PS C:\Users\owi\pzn-belajar-docker-compose\volumes> 
+{KALO MAU HAPUS VOLUME MANUAL SAJA}
+
+PS C:\Users\owi\pzn-belajar-docker-compose\volumes> docker volume prune
+WARNING! This will remove anonymous local volumes not used by at least one container.
+Are you sure you want to continue? [y/N] y
+Deleted Volumes:
+e317a4c20866b8ddeeefecaa4556b2dda817d2b7af880ceb0ec9b02de1598ea8
+cc21eef2346292bfb70d2fbe213f6f08449d1293c811c3aec748db42ab96a18c
+e9fab4a9bced7ca411bc1db7526af8c04b6c765b961dc1c01eacf25bebd1df37
+dae4752930f9c9e70dbe9f60bbe1b332974c05f4f23b2d7e85c10f681b51ea56
+c843aaf2c7e2f35e1fc77e800a9eb4c74eeb3935effcc9c5a2b79974e8691951
+d28e32eef62328547694e63c63ce9fb189ebb03148c28a273421b53b9950f17f
+b50cebf0d09009b5447336ec89aecb246d2be3bba157a102b6d51a5f33d1fe8e
+65db854ff04d13ef7f1c0e1a8b10db46a2804a3a23fb9f16f44d66dd5aebeac9
+
+Total reclaimed space: 48.54MB
+PS C:\Users\owi\pzn-belajar-docker-compose\volumes> docker volume ls            
+DRIVER    VOLUME NAME
+local     3fa15a2a1ea6f662ded9dfd498c07eb1f5804f508c0f98586dbb60046913cc27
+local     6e847682ab94a8ff2da85092ec6fdd979ee9793e7505d4d0833aa5871ddd444c
+local     stockflow_postgres_data
+PS C:\Users\owi\pzn-belajar-docker-compose\volumes> 
+{ATAU HAPUS SEMUA VOLUME PAKAI PRUNE}
