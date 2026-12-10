@@ -266,10 +266,78 @@ contoh di file :
 - target: target path di container
 - read_only: flag readonly atau tidak, default nya false
 
+## Hasil Bind Mount
+
+```
+bind-mount/
+├── data
+│   └── db
+├── data-mongo1
+│   ├── _tmp
+│   │   └── spilldb
+│   │       ├── WiredTiger
+│   │       ├── WiredTiger.lock
+│   │       ├── WiredTiger.turtle
+│   │       ├── WiredTiger.wt
+│   │       └── WiredTigerHS.wt
+│   ├── diagnostic.data
+│   │   └── metrics.2026-12-10T16-54-19Z-00000
+│   ├── journal
+│   │   ├── WiredTigerLog.0000000001
+│   │   └── WiredTigerTmplog.0000000002
+│   ├── _mdb_catalog.wt
+│   ├── collection-88e2f1c1-8ab5-4f1f-b12f-dd3b3f6837ed.wt
+│   ├── collection-9a3c843b-025a-4f8a-b894-459fd874488f.wt
+│   ├── collection-b2d4b04f-773c-460b-bde2-2927fb1e087c.wt
+│   ├── index-2c7046a0-2171-49d9-9726-cdb646910cfa.wt
+│   ├── index-5f1a7eb2-1283-4cba-92d9-7a2f72767259.wt
+│   ├── index-82823cf2-90f4-4085-bb0e-eb4e6e39fa23.wt
+│   ├── index-b0434bcd-4f54-45dc-a380-71d4e58c944a.wt
+│   ├── mongod.lock
+│   ├── sizeStorer.wt
+│   ├── storage.bson
+│   ├── WiredTiger
+│   ├── WiredTiger.lock
+│   ├── WiredTiger.turtle
+│   ├── WiredTiger.wt
+│   └── WiredTigerHS.wt
+├── data-mongo2
+│   ├── _tmp
+│   │   └── spilldb
+│   │       ├── WiredTiger
+│   │       ├── WiredTiger.lock
+│   │       ├── WiredTiger.turtle
+│   │       ├── WiredTiger.wt
+│   │       └── WiredTigerHS.wt
+│   ├── diagnostic.data
+│   │   └── metrics.2026-12-10T16-54-20Z-00000
+│   ├── journal
+│   │   ├── WiredTigerLog.0000000001
+│   │   └── WiredTigerTmplog.0000000002
+│   ├── _mdb_catalog.wt
+│   ├── collection-5c722d8d-710b-40b3-a461-189e05c24ed0.wt
+│   ├── collection-7de0c204-90ff-40eb-a26f-8fb606ee84ed.wt
+│   ├── collection-d7c8d5fe-8a7d-409c-9fb8-31e93925299d.wt
+│   ├── index-4c7ed73c-312a-4c6a-972b-9af2cf16f75d.wt
+│   ├── index-4e7e25f6-7030-4b95-8e26-095d51b98780.wt
+│   ├── index-53fc46b4-4f23-4fee-ba8a-6c863e397362.wt
+│   ├── index-87823a05-6422-4738-89ed-3c38cbee18bb.wt
+│   ├── mongod.lock
+│   ├── sizeStorer.wt
+│   ├── storage.bson
+│   ├── WiredTiger
+│   ├── WiredTiger.lock
+│   ├── WiredTiger.turtle
+│   ├── WiredTiger.wt
+│   └── WiredTigerHS.wt
+└── docker-compose.yaml
+```
+
+
 
 contoh di file :
 - [script.sh](script.sh)
-- [env\docker-compose.yaml](env\docker-compose.yaml)
+- [bind-mount\docker-compose.yaml](bind-mount\docker-compose.yaml)
 
 ---
 
