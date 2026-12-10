@@ -243,3 +243,33 @@ contoh di file :
 - [env\docker-compose.yaml](env\docker-compose.yaml)
 
 ---
+
+# Bind Mount
+## Bind Mount
+- Untuk melakukan bind mount, kita juga bisa lakukan di konfigurasi file Docker Compose
+- Kita bisa gunakan attribute volumes di services
+- Kita bisa tambahkan satu atau lebih bind mount jika kita mau
+- https://docs.docker.com/compose/compose-file/compose-file-v3/#volumes 
+
+
+## Short Syntax
+- Untuk Bind Mount, kita bisa gunakan short sytax dan long syntax
+- Untuk short syntax, kita bisa gunakan nilai SOURCE:TARGET:MODE, dimana SOURCE adalah lokasi di host, dan TARGET adalah lokasi di container
+- MODE adalah mode bind mount, ro untul readonly, rw untuk read write (default)
+- SOURCE bisa menggunakan relative path dengan diawali . (titik), atau absolute path
+
+
+## Long Syntax
+- Untuk menggunakan long syntax, kita bisa buat dalam bentuk nested object di volumes dengan attribute
+- type: tipe mounth, volume atau bind. Volume akan dibahas di materi selanjutnya
+- source: sumber path di host atau nama volume
+- target: target path di container
+- read_only: flag readonly atau tidak, default nya false
+
+
+contoh di file :
+- [script.sh](script.sh)
+- [env\docker-compose.yaml](env\docker-compose.yaml)
+
+---
+

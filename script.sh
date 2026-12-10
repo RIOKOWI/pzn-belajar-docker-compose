@@ -113,3 +113,17 @@ PS C:\Users\owi\pzn-belajar-docker-compose\env> docker compose start
  ✔ Container mongo-example Started                                                             1.0sPS 
 {SETELAH ITU SILAHKAN TEST CONNECTION DI MONGO DB CLIENT DAN MASUKKAN CREDENTIAL YANG SUDAH DI SET DI ENVIRONMENT} 
 C:\Users\owi\pzn-belajar-docker-compose\env> 
+
+
+# BIND MOUNT
+
+PS C:\Users\owi\pzn-belajar-docker-compose\bind-mount> docker compose create
+[+] create 3/3
+ ✔ Network bind-mount_default Created                                                          0.1s
+ ✔ Container mongo2           Created                                                          0.2s
+ ✔ Container mongo1           Created                                                          0.2sPS C:\Users\owi\pzn-belajar-docker-compose\bind-mount> docker compose start 
+[+] start 2/2
+ ✔ Container mongo2 Started                                                                    0.5s
+ ✔ Container mongo1 Started                                                                    1.1sPS C:\Users\owi\pzn-belajar-docker-compose\bind-mount> 
+
+{CEK DI FOLDER bind-mount\data-mongo1 & bind-mount\data-mongo2}
