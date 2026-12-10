@@ -1,0 +1,10 @@
+services:
+  mongo-example:
+    image: mongo:latest
+    container_name: mongo-example
+    ports:
+      - "27017:27017" 
+    environment: # environtment 
+      MONGO_INITDB_ROOT_USERNAME: rio # set root username moongodb
+      MONGO_INITDB_ROOT_PASSWORD: achyar # set root password mongo db
+      MONGO_INITDB_DATABASE: ncok # set nama db mongodb

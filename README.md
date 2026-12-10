@@ -230,3 +230,16 @@ contoh di file :
 - [ports\docker-compose.yaml](ports\docker-compose.yaml)
 
 ---
+
+# Environment Variable
+## Environment Variable
+
+- Saat membuat container, kita juga menambahkan environment variable untuk digunakan di dalam container
+- Saat menggunakan konfigurasi file Docker Compose, kita bisa tambahkan environment variable dengan menggunakan attribute environment
+
+
+contoh di file :
+- [script.sh](script.sh)
+- [env\docker-compose.yaml](env\docker-compose.yaml)
+
+---

@@ -104,3 +104,12 @@ NAME          IMAGE          COMMAND                  SERVICE       CREATED     
 nginx-port1   nginx:latest   "/docker-entrypoint.…"   nginx-port1   12 seconds ago   Up 2 seconds   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
 nginx-port2   nginx:latest   "/docker-entrypoint.…"   nginx-port2   12 seconds ago   Up 3 seconds   0.0.0.0:8081->80/tcp, [::]:8081->80/tcp
 PS C:\Users\owi\pzn-belajar-docker-compose\ports> 
+
+
+# ENVIRONMENT
+PS C:\Users\owi\pzn-belajar-docker-compose> cd env
+PS C:\Users\owi\pzn-belajar-docker-compose\env> docker compose start
+[+] start 1/1
+ ✔ Container mongo-example Started                                                             1.0sPS 
+{SETELAH ITU SILAHKAN TEST CONNECTION DI MONGO DB CLIENT DAN MASUKKAN CREDENTIAL YANG SUDAH DI SET DI ENVIRONMENT} 
+C:\Users\owi\pzn-belajar-docker-compose\env> 
