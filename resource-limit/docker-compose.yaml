@@ -1,0 +1,16 @@
+services:
+  nginx-ex:
+    image: nginx:latest
+    container_name: nginx-ex
+    ports:
+      - "8080:8080"
+    deploy:
+      resources:
+        reservations: # container pasti dapet spek resource
+          cpus: "0.25" # core
+          memory: 10M # megabyte
+        limits: # container di batasin spek resource
+          cpus: "0.50" # core
+          memory: 100M # megabyte
+          
+  

@@ -592,3 +592,15 @@ PS C:\Users\owi\pzn-belajar-docker-compose> docker events --filter 'container=mo
 
 
 {PANTAU EVENT/LOGS CONTAINER REAL TIME}
+
+
+# RESOURCE LIMIT
+PS C:\Users\owi\pzn-belajar-docker-compose\depends-on> cd ../resource-limit
+PS C:\Users\owi\pzn-belajar-docker-compose\resource-limit> docker compose create
+[+] create 2/2
+ ✔ Network resource-limit_default Created                                                      0.1s
+ ✔ Container nginx-ex             Created                                                      0.1sPS C:\Users\owi\pzn-belajar-docker-compose\resource-limit> docker compose stats nginx-ex
+CONTAINER ID   NAME       CPU %     MEM USAGE / LIMIT   MEM %     NET I/O        BLOCK I/O         PIDS
+d87bc80b0316   nginx-ex   0.00%     9.629MiB / 100MiB   9.63%     1.7kB / 126B   17.6MB / 8.19kB 
+
+{KELUAR SPEK RESOURCE LIMITATION YANG KITA SET DI COMPOSE}
