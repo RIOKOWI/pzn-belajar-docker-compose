@@ -507,6 +507,6 @@ contoh di file :
 
 contoh di file :
 - [script.sh](script.sh)
-- [resource-limit\docker-compose.yaml](resource-limit\docker-compose.yaml)
+- [build\docker-compose.yaml](build\docker-compose.yaml)
 
 ---
