@@ -479,3 +479,52 @@ PS C:\Users\owi\pzn-belajar-docker-compose\networks> docker compose create
         }
     }
 ]
+
+PS C:\Users\owi\pzn-belajar-docker-compose\networks> docker compose down
+[+] down 2/2
+ ✔ Container mongo-example Removed                                                             0.0s
+ ✔ Network network_example Removed  
+ {KALO DI HAPUS NETWORK JUGA AKAN TERHAPUS}
+
+
+# DEPENDS ON
+
+PS C:\Users\owi\pzn-belajar-docker-compose\depends-on> docker compose create
+[+] create 3/3
+ ✔ Network network_example Created                                                             0.1s ✔ Container mongo         Created                                                             0.2s
+ ✔ Container mongo-express Created                                                             0.2sPS C:\Users\owi\pzn-belajar-docker-compose\depends-on> docker compose start 
+[+] start 2/2
+ ✔ Container mongo         Started                                                             0.7s
+ ✔ Container mongo-express Started                                                             1.1sPS C:\Users\owi\pzn-belajar-docker-compose\depends-on> docker compose start 
+PS C:\Users\owi\pzn-belajar-docker-compose\depends-on> docker compose logs --tail=100 mongo-express
+mongo-express  | Waiting for mongo:27017...
+mongo-express  | /docker-entrypoint.sh: connect: Connection refused
+mongo-express  | /docker-entrypoint.sh: line 15: /dev/tcp/mongo/27017: Connection refused
+mongo-express  | Fri Dec 11 19:44:29 UTC 2026 retrying to connect to mongo:27017 (2/10)
+mongo-express  | /docker-entrypoint.sh: connect: Connection refused
+mongo-express  | /docker-entrypoint.sh: line 15: /dev/tcp/mongo/27017: Connection refused
+mongo-express  | Fri Dec 11 19:44:30 UTC 2026 retrying to connect to mongo:27017 (3/10)
+mongo-express  | /docker-entrypoint.sh: connect: Connection refused
+mongo-express  | /docker-entrypoint.sh: line 15: /dev/tcp/mongo/27017: Connection refused
+mongo-express  | Fri Dec 11 19:44:31 UTC 2026 retrying to connect to mongo:27017 (4/10)
+mongo-express  | /docker-entrypoint.sh: connect: Connection refused
+mongo-express  | /docker-entrypoint.sh: line 15: /dev/tcp/mongo/27017: Connection refused
+mongo-express  | Fri Dec 11 19:44:32 UTC 2026 retrying to connect to mongo:27017 (5/10)
+mongo-express  | /docker-entrypoint.sh: connect: Connection refused
+mongo-express  | /docker-entrypoint.sh: line 15: /dev/tcp/mongo/27017: Connection refused
+mongo-express  | Fri Dec 11 19:44:33 UTC 2026 retrying to connect to mongo:27017 (6/10)
+mongo-express  | /docker-entrypoint.sh: connect: Connection refused
+mongo-express  | /docker-entrypoint.sh: line 15: /dev/tcp/mongo/27017: Connection refused
+mongo-express  | Fri Dec 11 19:44:34 UTC 2026 retrying to connect to mongo:27017 (7/10)
+mongo-express  | No custom config.js found, loading config.default.js
+mongo-express  | Welcome to mongo-express 1.0.2
+mongo-express  | ------------------------
+mongo-express  | 
+mongo-express  | 
+mongo-express  | Mongo Express server listening at http://0.0.0.0:8081
+mongo-express  | Server is open to allow connections from anyone (0.0.0.0)
+mongo-express  | basicAuth credentials are "admin:pass", it is recommended you change this in your config.js!
+PS C:\Users\owi\pzn-belajar-docker-compose\depends-on> 
+{1. CONTAINER DAN NETWORK DIBUAT}
+{2. RUN CONTAINER PERTAMA JIKA SUKSES BARU RUN CONTAINER KEDUA}
+{2. cek logs & localhost:8081 masukin credential admin:pass}

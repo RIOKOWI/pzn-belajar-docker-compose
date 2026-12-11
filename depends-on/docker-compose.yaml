@@ -1,0 +1,31 @@
+services:
+  mongo: # id
+    image: mongo:latest
+    container_name: mongo
+    ports:
+      - "27017:27017" 
+    environment: # environtment 
+      MONGO_INITDB_ROOT_USERNAME: rio # set root username moongodb
+      MONGO_INITDB_ROOT_PASSWORD: achyar # set root password mongo db
+      MONGO_INITDB_DATABASE: ncok # set nama db mongodb
+    networks:
+      - network_example # gunakan network yang sama
+  mongo-express:
+    image: mongo-express:latest
+    container_name: mongo-express
+    ports:
+      - "8081:8081" # short syntax abangku
+    environment: # set credential
+      ME_CONFIG_MONGODB_ADMINUSERNAME: rio
+      ME_CONFIG_MONGODB_ADMINPASSWORD: achyar
+      ME_CONFIG_MONGODB_SERVER: mongo # sesuaikan dengan id container pertama
+    networks:
+        - network_example # gunakan network yang sama
+    depends_on:
+      - mongo # di jalankan setelah mongo(id) sukses
+
+
+networks:
+  network_example: # id
+    name: network_example # samakan dengan id biar gampang
+    driver: bridge # komunikasi antara beberapa container dalam 1 network
