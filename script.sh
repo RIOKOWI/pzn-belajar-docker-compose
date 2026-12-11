@@ -204,3 +204,278 @@ local     6e847682ab94a8ff2da85092ec6fdd979ee9793e7505d4d0833aa5871ddd444c
 local     stockflow_postgres_data
 PS C:\Users\owi\pzn-belajar-docker-compose\volumes> 
 {ATAU HAPUS SEMUA VOLUME PAKAI PRUNE}
+
+
+# EXAMPLE
+
+PS C:\Users\owi\pzn-belajar-docker-compose\container> docker compose create    
+[+] create 3/3
+ ✔ Network container_default Created {OTOMATIS NETWORK TERBUAT}                        0.1s ✔                   Container nginx-example2  Created  {DAN CONTAINER CONTAINER OTOMATIS NGE LINK KE NETWORK YANG SUDAH DI BUATA} 0.2s
+ ✔ Container nginx-example   Created  {INI JUGA NGE LINK KE NETWORK YANG SUDAH DI BUATA} 0.2sPS C:\Users\owi\pzn-belajar-docker-compose\container> docker compose start     
+[+] start 2/2
+ ✔ Container nginx-example2 Started                                                            0.4s
+ ✔ Container nginx-example  Started                                                            0.9sPS 
+PS C:\Users\owi\pzn-belajar-docker-compose\container> docker container inspect nginx-example
+[
+    {
+        "Id": "fc296346ddfcd20b81ee73416b905a10f71de0b39049703cea4375a5481a3c7e",
+        "Created": "2026-12-11T18:54:39.990488452Z",
+        "Path": "/docker-entrypoint.sh",
+        "Args": [
+            "nginx",
+            "-g",
+            "daemon off;"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 601,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-11T18:54:47.478116543Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:f603a61590af41c726dca7900c169a4c4768f834e540170da73e295f6726ba9b",
+        "ResolvConfPath": "/var/lib/docker/containers/fc296346ddfcd20b81ee73416b905a10f71de0b39049703cea4375a5481a3c7e/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/fc296346ddfcd20b81ee73416b905a10f71de0b39049703cea4375a5481a3c7e/hostname",
+        "HostsPath": "/var/lib/docker/containers/fc296346ddfcd20b81ee73416b905a10f71de0b39049703cea4375a5481a3c7e/hosts",
+        "LogPath": "",
+        "Name": "/nginx-example",
+        "RestartCount": 0,
+        "Driver": "overlay2",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "local",
+                "Config": {}
+            },
+            "NetworkMode": "container_default",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "GraphDriver": {
+            "Data": {
+                "ID": "fc296346ddfcd20b81ee73416b905a10f71de0b39049703cea4375a5481a3c7e",
+                "LowerDir": "/var/lib/docker/overlay2/7debeebfa8d2e6213f648c62c0e266ca66dd376c66f2a1205b4c8a2175a0cbfb-init/diff:/var/lib/docker/overlay2/c06c9e876329961fb7066030436593e6b530414a1c45f4ac9805c06d395eab22/diff:/var/lib/docker/overlay2/46c6a4c7df25f9aae510967a661f8f2b87a105552d23495d17ed1a14bf981a82/diff:/var/lib/docker/overlay2/a78758b019c9658c1a76adca45c0c729f4ba51264eb1bfae393c55d840e85cfe/diff:/var/lib/docker/overlay2/4dc77001ab46449ba39003a14cc01c20d9c06e8d4b461036d5fd5e9a4d74a1c4/diff:/var/lib/docker/overlay2/75442e040cff7b667489d8bcd7412b595f5b2428fefbb3bb48f1551cc48e8cb5/diff:/var/lib/docker/overlay2/4f96be54b196846371bf2ff3b7ae1ac408d3d8ed340aeca3286ebae5da598db9/diff:/var/lib/docker/overlay2/e3ff4b986bc565985f2363239c4992e94f28456426305c25db7d3599108352c5/diff",
+                "MergedDir": "/var/lib/docker/overlay2/7debeebfa8d2e6213f648c62c0e266ca66dd376c66f2a1205b4c8a2175a0cbfb/merged",
+                "UpperDir": "/var/lib/docker/overlay2/7debeebfa8d2e6213f648c62c0e266ca66dd376c66f2a1205b4c8a2175a0cbfb/diff",
+                "WorkDir": "/var/lib/docker/overlay2/7debeebfa8d2e6213f648c62c0e266ca66dd376c66f2a1205b4c8a2175a0cbfb/work"
+            },
+            "Name": "overlay2"
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "fc296346ddfc",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "80/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NGINX_VERSION=1.31.10",
+                "NJS_VERSION=1.0.2",
+                "NJS_RELEASE=1~trixie",
+                "ACME_VERSION=0.4.2",
+                "PKG_RELEASE=1~trixie",
+                "DYNPKG_RELEASE=1~trixie"
+            ],
+            "Cmd": [
+                "nginx",
+                "-g",
+                "daemon off;"
+            ],
+            "Image": "nginx:latest",
+            "Volumes": null,
+            "WorkingDir": "",
+            "Entrypoint": [
+                "/docker-entrypoint.sh"
+            ],
+            "Labels": {
+                "com.docker.compose.config-hash": "034d0cee2d4d92cef09a419d725e37646e6bddf1b52926c65515f36cab62e84f",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:f603a61590af41c726dca7900c169a4c4768f834e540170da73e295f6726ba9b",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "container",
+                "com.docker.compose.project.config_files": "C:\\Users\\owi\\pzn-belajar-docker-compose\\container\\docker-compose.yaml",
+                "com.docker.compose.project.working_dir": "C:\\Users\\owi\\pzn-belajar-docker-compose\\container",
+                "com.docker.compose.service": "nginx-example",
+                "com.docker.compose.version": "5.8.1",
+                "maintainer": "NGINX Docker Maintainers \u003cdocker-maint@nginx.com\u003e"
+            },
+            "StopSignal": "SIGQUIT"
+        },
+        "NetworkSettings": {
+            "SandboxID": "883eef52c8fa640a08323032ae6c5639312244751927478bfe02694a4ac08578",
+            "SandboxKey": "/var/run/docker/netns/883eef52c8fa",
+            "Ports": {
+                "80/tcp": null
+            },
+            "Networks": { # INI NETWORK YANG DIBUAT OTOMATIS 
+                "container_default": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "nginx-example",
+                        "nginx-example"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "34dd18410613cf07add8701075a5b92275b96c654696dc78a4bb29cf9208cc36",
+                    "EndpointID": "bc5c10439535d23b8bd6ff3e3fac528e36a0c47f590a6b3ddef14b4ac47c83f8",
+                    "Gateway": "172.21.0.1",
+                    "IPAddress": "172.21.0.3",
+                    "MacAddress": "76:06:2c:af:71:ae",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "nginx-example",
+                        "fc296346ddfc"
+                    ]
+                }
+            }
+        }
+    }
+]
+
+
+# create Network
+PS C:\Users\owi\pzn-belajar-docker-compose\container> cd ../networks
+PS C:\Users\owi\pzn-belajar-docker-compose\networks> docker compose create
+{JADI KALO MEMBUAT NETWORK TANPA CONTAINER NETWORK DIBUAT TETAPI TIDAK ADA RESPONSE KARNA TIDAK ADA CONTAINER YANG MENGGUNAKANNYA}
+
+PS C:\Users\owi\pzn-belajar-docker-compose\networks> docker compose create                 
+[+] create 2/2
+ ✔ Network network_example Created {NETWORK YANG KITA SET UNTUK DIBUAT}                         0.1s
+ ✔ Container mongo-example Created                                                             0.1sPSC:\Users\owi\pzn-belajar-docker-compose\networks> docker container inspect mongo-example
+
+"NetworkSettings": {
+            "SandboxID": "",
+            "SandboxKey": "",
+            "Ports": {},
+            "Networks": {
+                "network_example": { # CONTAINER OTOMATIS MENGGUNAKAN NETWORK YANG KITA BUAT
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "mongo-example",
+                        "mongo-example"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "",
+                    "EndpointID": "",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "MacAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": null
+                }
+            }
+        }
+    }
+]

@@ -1,0 +1,18 @@
+services:
+  mongo-example:
+    image: mongo:latest
+    container_name: mongo-example
+    ports:
+      - "27017:27017" 
+    environment: 
+      MONGO_INITDB_ROOT_USERNAME: rio 
+      MONGO_INITDB_ROOT_PASSWORD: achyar 
+      MONGO_INITDB_DATABASE: ncok 
+    networks:
+      - network_example # pake network{id} yang dibuat tadi
+
+
+networks:
+  network_example: # id
+    name: network_example # samakan dengan id biar gampang
+    driver: bridge # komunikasi antara beberapa container dalam 1 network

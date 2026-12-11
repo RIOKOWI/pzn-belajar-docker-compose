@@ -368,4 +368,31 @@ contoh di file :
 ---
 
 
+# Network
+## Network
+- Selain membuat Container dan Volume, kita juga bisa menggunakan Docker Compose untuk membuat Network secara otomatis
 
+
+## Default Network
+- Saat kita menjalankan file menggunakan Docker Compose, secara default semua container akan dihubungkan dalam sebuah Network bernama nama-project_default
+- Jadi sebenarnya kita tidak perlu membuat Network secara manual
+- Silahkan inspect container yang sudah berjalan menggunakan Docker Compose, lalu lihat pada bagian Network
+
+
+## Membuat Network
+- Tapi jika kita ingin membuat Network secara manual, kita juga bisa menggunakan Docker Compose
+- Kita bisa buat satu atau lebih Network menggunakan attribute networks, dimana kita perlu tentukan :
+- name: Nama network
+- driver: Driver network seperti bridge, host atau none
+
+
+## Menggunakan Network
+- Setelah membuat Network, jika kita ingin menggunakan Network tersebut di Container
+- Kita bisa menggunakan attribute networks, dan sebutkan satu atau lebih Network yang ingin kita gunakan
+
+
+contoh di file :
+- [script.sh](script.sh)
+- [networks\docker-compose.yaml](networks\docker-compose.yaml)
+
+---
