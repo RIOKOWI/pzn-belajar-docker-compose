@@ -651,3 +651,11 @@ PS C:\Users\owi\pzn-belajar-docker-compose\build> docker compose create
 NAME      IMAGE          COMMAND                  SERVICE   CREATED              STATUS          PORTS
 app       golang:1.0.0   "/bin/sh -c 'go run …"   app       About a minute ago   Up 57 seconds   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
 PS C:\Users\owi\pzn-belajar-docker-compose\build> 
+
+
+PS C:\Users\owi\pzn-belajar-docker-compose\build> docker compose down
+[+] down 2/2
+ ✔ Container app         Removed                                                               0.7s
+ ✔ Network build_default Removed                                                               0.3sPS C:\Users\owi\pzn-belajar-docker-compose\build> docker image rm bdf36cb
+Untagged: golang:1.0.0
+Deleted: sha256:bdf36cb485a2aa3aa0be82f710c3f10e71e6a36fae50f933f32a3224be674e40

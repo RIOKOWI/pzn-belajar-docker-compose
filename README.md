@@ -495,7 +495,7 @@ contoh di file :
 
 
 ## Menghapus Image
-- Hasil Image dari Docker Compose tidak akan dihapus ketika melakukan perintah docker image down
+- Hasil Image dari Docker Compose tidak akan dihapus ketika melakukan perintah docker compose down
 - Jadi untuk menghapusnya kita harus hapus manual menggunakan perintah docker image rm nama-image:tag
 
 
