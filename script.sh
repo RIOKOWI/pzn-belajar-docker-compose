@@ -659,3 +659,52 @@ PS C:\Users\owi\pzn-belajar-docker-compose\build> docker compose down
  ✔ Network build_default Removed                                                               0.3sPS C:\Users\owi\pzn-belajar-docker-compose\build> docker image rm bdf36cb
 Untagged: golang:1.0.0
 Deleted: sha256:bdf36cb485a2aa3aa0be82f710c3f10e71e6a36fae50f933f32a3224be674e40
+
+
+# HEALTH CHECK
+
+PS C:\Users\owi\pzn-belajar-docker-compose\health-check> docker compose build    
+ => [internal] load local bake definitions                                                    0.0s
+ => => reading from stdin 569B                                                                0.0s
+ => [internal] load build definition from Dockerfile                                          0.0s
+ => => transferring dockerfile: 297B                                                          0.0s
+ => [internal] load .dockerignore                                                             0.0s
+ => => transferring context: 2B                                                               0.0s
+ => [1/4] FROM docker.io/library/golang:1.18-alpine@sha256:77f25981bd57e60a510165f3be89c901a  0.0s
+ => [internal] load build context                                                             0.0s
+ => CACHED [2/4] RUN apk --no-cache add curl                                                  0.0s
+ => CACHED [3/4] RUN mkdir app                                                                0.0s
+ => CACHED [4/4] COPY main.go app                                                             0.0s
+ => exporting to image                                                                        0.1s
+ => => writing image sha256:0eda10fc74c9ef213f87d01fa118de51275ff47ac5fcf08785177b67bb50cea7  0.0s
+ => => naming to docker.io/library/golang:1.0.0                                               0.0s
+ => resolving provenance for metadata file                                                    0.0s
+[+] build 1/1
+ ✔ Image golang:1.0.0 Built                                                                    2.8sPS C:\Users\owi\pzn-belajar-docker-compose\health-check> docker compose start    
+service "app" has no container to start
+
+What's next:
+    Debug this Compose error with Gordon → docker ai "help me fix this compose error"
+PS C:\Users\owi\pzn-belajar-docker-compose\health-check> docker compose create 
+[+] create 2/2
+ ✔ Network health-check_default Created                                                        0.1s
+ ✔ Container app                Created                                                        0.2sPS C:\Users\owi\pzn-belajar-docker-compose\health-check> docker compose start 
+[+] start 1/1
+ ✔ Container app Started                                                                       0.3sPS C:\Users\owi\pzn-belajar-docker-compose\health-check> docker compose ps
+NAME      IMAGE          COMMAND                  SERVICE   CREATED         STATUS                            PORTS
+app       golang:1.0.0   "/bin/sh -c 'go run …"   app       7 seconds ago   Up 3 seconds (health: starting)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+PS C:\Users\owi\pzn-belajar-docker-compose\health-check> docker compose ps
+NAME      IMAGE          COMMAND                  SERVICE   CREATED          STATUS                            PORTS
+app       golang:1.0.0   "/bin/sh -c 'go run …"   app       11 seconds ago   Up 7 seconds (health: starting)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+PS C:\Users\owi\pzn-belajar-docker-compose\health-check> docker compose ps
+NAME      IMAGE          COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+app       golang:1.0.0   "/bin/sh -c 'go run …"   app       13 seconds ago   Up 10 seconds (healthy)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+PS C:\Users\owi\pzn-belajar-docker-compose\health-check> docker compose ps
+NAME      IMAGE          COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+app       golang:1.0.0   "/bin/sh -c 'go run …"   app       22 seconds ago   Up 18 seconds (healthy)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+      PORTS
+app       golang:1.0.0   "/bin/sh -c 'go run …"   app       55 seconds ago   Up 45 seconds (unhealthy)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+PS C:\Users\owi\pzn-belajar-docker-compose\health-check> docker compose ps
+NAME      IMAGE          COMMAND                  SERVICE   CREATED          STATUS                      PORTS
+app       golang:1.0.0   "/bin/sh -c 'go run …"   app       59 seconds ago   Up 49 seconds (unhealthy)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+PS C:\Users\owi\pzn-belajar-docker-compose\health-check> 

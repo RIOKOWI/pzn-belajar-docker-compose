@@ -510,3 +510,41 @@ contoh di file :
 - [build\docker-compose.yaml](build\docker-compose.yaml)
 
 ---
+
+
+# Health Check
+## Health Check
+- Kita pernah bahas tentang Container Health Check di materi Docker Dockerfile
+- Secara default Container yang dibuat, baik itu secara manual ataupun menggunakan Docker Compose, pasti akan selalu menggunakan Health Check yang dibuat di Dockerfile
+- Namun, jika kita ingin mengubah Health Check tersebut, itu juga bisa kita lakukan
+- Kita bisa ubah di file konfigurasi Docker Compose pada attribute healthcheck di services
+
+
+## Health Check Attribute
+- Health Check memiliki banyak attribute, seperti
+- test: berisikan cara melakukan test health check
+- interval: interval melakukan health check
+- timeout: timeout melakukan health check
+- retries: total retry ketika gagal
+- start_period: waktu mulai melakukan health check
+- Hampir mirip dengan ketika kita membuat Health Check di Dockerfile
+
+
+## Dockerfile
+- Gunakan file main.go : [https://github.com/ProgrammerZamanNow/belajar-docker-dockerfile/blob/main/health/main.go](https://github.com/ProgrammerZamanNow/belajar-docker-dockerfile/blob/main/health/main.go)
+- Gunakan Dockerfile : [https://github.com/ProgrammerZamanNow/belajar-docker-dockerfile/blob/main/health/Dockerfile](https://github.com/ProgrammerZamanNow/belajar-docker-dockerfile/blob/main/health/Dockerfile) dan hapus bagian HEALTHCHECK nya
+
+
+## Disable Health Check
+- Jika kita tidak mau ada health check, kita juga bisa menonaktifkan nya
+- Secara otomatis health check bawaan dari Docker Image nya pun tidak akan diaktifkan
+- Cukup di attribute healthcheck, tambahkan attribute disabled: true
+
+
+
+
+contoh di file :
+- [script.sh](script.sh)
+- [health-check\docker-compose.yaml](health-check\docker-compose.yaml)
+
+---

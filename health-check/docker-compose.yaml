@@ -1,0 +1,17 @@
+services:
+  app: # id
+    container_name: app # nama container sesuaikan dengan id saja
+    build: 
+      context: "./app" # path menuju file Dockerfile yang ingin di build
+      dockerfile: Dockerfile # nama file Dockerfile yang ingin di build
+    image: "golang:1.0.0" # custom name image kita, kalo tidak di set akan di random generate
+    environment:
+      - "APP_PORT=8080" # sesuaikan dengan value yang di dalam Dockerfole
+    ports:
+      - "8080:8080" # host:target
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"] # perintah untuk hit url
+      interval: 5s # setiap 5detik sekali 
+      timeout: 5s # waktu timeout jika tidak ada response
+      retries: 3 # coba 3 kali lagi jika tidak ada response
+      start_period: 10s # mulai healthcheck setelah 10detik container di jalankan
