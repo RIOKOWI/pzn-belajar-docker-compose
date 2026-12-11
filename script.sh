@@ -604,3 +604,50 @@ CONTAINER ID   NAME       CPU %     MEM USAGE / LIMIT   MEM %     NET I/O       
 d87bc80b0316   nginx-ex   0.00%     9.629MiB / 100MiB   9.63%     1.7kB / 126B   17.6MB / 8.19kB 
 
 {KELUAR SPEK RESOURCE LIMITATION YANG KITA SET DI COMPOSE}
+
+
+# DOCKERFILE
+
+PS C:\Users\owi\pzn-belajar-docker-compose> cd build   
+PS C:\Users\owi\pzn-belajar-docker-compose\build> docker compose build
+[+] Building 5.2s (11/11) FINISHED                                                                 
+ => [internal] load local bake definitions                                                    0.0s
+ => => reading from stdin 548B                                                                0.0s
+ => [internal] load build definition from Dockerfile                                          0.2s
+ => => transferring dockerfile: 356B                                                          0.0s
+ => [internal] load metadata for docker.io/library/golang:1.18-alpine                         3.3s
+ => [auth] library/golang:pull token for registry-1.docker.io                                 0.0s
+ => [internal] load .dockerignore                                                             0.1s
+ => => transferring context: 2B                                                               0.0s
+ => [1/3] FROM docker.io/library/golang:1.18-alpine@sha256:77f25981bd57e60a510165f3be89c901a  0.0s
+ => [internal] load build context                                                             0.1s
+ => => transferring context: 496B                                                             0.0s
+ => CACHED [2/3] RUN mkdir app                                                                0.0s
+ => [3/3] COPY main.go app                                                                    0.1s
+ => exporting to image                                                                        0.2s
+ => => exporting layers                                                                       0.1s
+ => => writing image sha256:bdf36cb485a2aa3aa0be82f710c3f10e71e6a36fae50f933f32a3224be674e40  0.0s
+ => => naming to docker.io/library/golang:1.0.0                                               0.0s
+ => resolving provenance for metadata file                                                    0.1s
+[+] build 1/1
+ ✔ Image golang:1.0.0 Built                                                                    5.5sPS C:\Users\owi\pzn-belajar-docker-compose\build> 
+ PS C:\Users\owi\pzn-belajar-docker-compose\build> docker image ls
+                                                                               i Info →   U  In UseIMAGE                       ID             DISK USAGE   CONTENT SIZE   EXTRA
+alpine:3                    444018b91268       8.46MB             0B        
+golang:1.0.0                bdf36cb485a2        330MB             0B        {IMAGE YANG KITA BUILD}
+mongo-express:latest        870141b735e7        182MB             0B        
+mongo:latest                4647a757c6c2       1.15GB             0B        
+nginx:latest                f603a61590af        163MB             0B        
+postgres:17                 41d7a92bda0e        471MB             0B    U   
+redis:latest                0b4b83cd8025        140MB             0B    U   
+stockflow-backend:latest    b7f0179d3d13       38.4MB             0B    U   
+stockflow-frontend:latest   00404b693b00       69.4MB             0B    U   
+PS C:\Users\owi\pzn-belajar-docker-compose\build> docker compose create 
+[+] create 2/2
+ ✔ Network build_default Created                                                               0.1s
+ ✔ Container app         Created                                                               0.1sPS C:\Users\owi\pzn-belajar-docker-compose\build> docker compose start
+[+] start 1/1
+ ✔ Container app Started                                                                       1.2sPS PS C:\Users\owi\pzn-belajar-docker-compose\build> docker compose ps
+NAME      IMAGE          COMMAND                  SERVICE   CREATED              STATUS          PORTS
+app       golang:1.0.0   "/bin/sh -c 'go run …"   app       About a minute ago   Up 57 seconds   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+PS C:\Users\owi\pzn-belajar-docker-compose\build> 
