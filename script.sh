@@ -528,3 +528,67 @@ PS C:\Users\owi\pzn-belajar-docker-compose\depends-on>
 {1. CONTAINER DAN NETWORK DIBUAT}
 {2. RUN CONTAINER PERTAMA JIKA SUKSES BARU RUN CONTAINER KEDUA}
 {2. cek logs & localhost:8081 masukin credential admin:pass}
+
+
+
+# RESTART
+
+PS C:\Users\owi\pzn-belajar-docker-compose\depends-on> docker compose create 
+[+] create 3/3
+ ✔ Network network_example Created                                                             0.2s ✔ Container mongo         Created                                                             0.3s
+ ✔ Container mongo-express Created                                                             0.4sPS C:\Users\owi\pzn-belajar-docker-compose\depends-on> docker compose start 
+[+] start 2/2
+ ✔ Container mongo         Started                                                             1.2s
+ ✔ Container mongo-express Started                                                             1.0sPS C:\Users\owi\pzn-belajar-docker-compose\depends-on> docker compose ps   
+NAME            IMAGE                  COMMAND                  SERVICE         CREATED          STATUS         PORTS
+mongo           mongo:latest           "docker-entrypoint.s…"   mongo           12 seconds ago   Up 5 seconds   0.0.0.0:27017->27017/tcp, [::]:27017->27017/tcp
+mongo-express   mongo-express:latest   "/sbin/tini -- /dock…"   mongo-express   12 seconds ago   Up 4 seconds   0.0.0.0:8081->8081/tcp, [::]:8081->8081/tcp
+PS C:\Users\owi\pzn-belajar-docker-compose\depends-on> docker container logs mongo-express
+Waiting for mongo:27017...
+/docker-entrypoint.sh: connect: Connection refused
+/docker-entrypoint.sh: line 15: /dev/tcp/mongo/27017: Connection refused
+Fri Dec 11 20:06:20 UTC 2026 retrying to connect to mongo:27017 (2/10)
+/docker-entrypoint.sh: connect: Connection refused
+/docker-entrypoint.sh: line 15: /dev/tcp/mongo/27017: Connection refused
+Fri Dec 11 20:06:21 UTC 2026 retrying to connect to mongo:27017 (3/10)
+/docker-entrypoint.sh: connect: Connection refused
+/docker-entrypoint.sh: line 15: /dev/tcp/mongo/27017: Connection refused
+Fri Dec 11 20:06:22 UTC 2026 retrying to connect to mongo:27017 (4/10)
+/docker-entrypoint.sh: connect: Connection refused
+/docker-entrypoint.sh: line 15: /dev/tcp/mongo/27017: Connection refused
+Fri Dec 11 20:06:23 UTC 2026 retrying to connect to mongo:27017 (5/10)
+/docker-entrypoint.sh: connect: Connection refused
+/docker-entrypoint.sh: line 15: /dev/tcp/mongo/27017: Connection refused
+Fri Dec 11 20:06:24 UTC 2026 retrying to connect to mongo:27017 (6/10)
+/docker-entrypoint.sh: connect: Connection refused
+/docker-entrypoint.sh: line 15: /dev/tcp/mongo/27017: Connection refused
+Fri Dec 11 20:06:25 UTC 2026 retrying to connect to mongo:27017 (7/10)
+/docker-entrypoint.sh: connect: Connection refused
+/docker-entrypoint.sh: line 15: /dev/tcp/mongo/27017: Connection refused
+Fri Dec 11 20:06:26 UTC 2026 retrying to connect to mongo:27017 (8/10)
+/docker-entrypoint.sh: connect: Connection refused
+/docker-entrypoint.sh: line 15: /dev/tcp/mongo/27017: Connection refused
+Fri Dec 11 20:06:27 UTC 2026 retrying to connect to mongo:27017 (9/10)
+No custom config.js found, loading config.default.js
+Welcome to mongo-express 1.0.2
+------------------------
+
+
+Mongo Express server listening at http://0.0.0.0:8081
+Server is open to allow connections from anyone (0.0.0.0)
+basicAuth credentials are "admin:pass", it is recommended you change this in your config.js!
+PS C:\Users\owi\pzn-belajar-docker-compose\depends-on> 
+
+{LIHAT LOGS NYA MENUNJUKAN DI RETRY SEBANYAK 10++ KALI LALU SUKSES MUNCUL Welcome to mongo-express 1.0.2}
+
+
+PS C:\Users\owi\pzn-belajar-docker-compose> docker events --filter 'container=mongo-express'
+2026-12-12T03:10:53.007412694+07:00 container create 315e39c4e63f4774bd6b2abb85bbf498d73761706f2ff03eb98e38c697a704a4 (com.docker.compose.config-hash=17db103dec09ad101fb6ded882c52f22ed81c06a827dfa6d12bbf78959b2875b, com.docker.compose.container-number=1, com.docker.compose.depends_on=mongo:service_started:false, com.docker.compose.image=sha256:870141b735e7d896bde590765c341cdc64fb6d3284b5f6a81f70ec936e4d0b83, com.docker.compose.oneoff=False, com.docker.compose.project=depends-on, com.docker.compose.project.config_files=C:\Users\owi\pzn-belajar-docker-compose\depends-on\docker-compose.yaml, com.docker.compose.project.working_dir=C:\Users\owi\pzn-belajar-docker-compose\depends-on, com.docker.compose.service=mongo-express, com.docker.compose.version=5.8.1, desktop.docker.io/ports.scheme=v2, desktop.docker.io/ports/8081/tcp=:8081, image=mongo-express:latest, name=mongo-express)
+2026-12-12T03:11:04.189585412+07:00 container start 315e39c4e63f4774bd6b2abb85bbf498d73761706f2ff03eb98e38c697a704a4 (com.docker.compose.config-hash=17db103dec09ad101fb6ded882c52f22ed81c06a827dfa6d12bbf78959b2875b, com.docker.compose.container-number=1, com.docker.compose.depends_on=mongo:service_started:false, com.docker.compose.image=sha256:870141b735e7d896bde590765c341cdc64fb6d3284b5f6a81f70ec936e4d0b83, com.docker.compose.oneoff=False, com.docker.compose.project=depends-on, com.docker.compose.project.config_files=C:\Users\owi\pzn-belajar-docker-compose\depends-on\docker-compose.yaml, com.docker.compose.project.working_dir=C:\Users\owi\pzn-belajar-docker-compose\depends-on, com.docker.compose.service=mongo-express, com.docker.compose.version=5.8.1, desktop.docker.io/ports.scheme=v2, desktop.docker.io/ports/8081/tcp=:8081, image=mongo-express:latest, name=mongo-express)
+2026-12-12T03:13:17.089078361+07:00 container kill 315e39c4e63f4774bd6b2abb85bbf498d73761706f2ff03eb98e38c697a704a4 (com.docker.compose.config-hash=17db103dec09ad101fb6ded882c52f22ed81c06a827dfa6d12bbf78959b2875b, com.docker.compose.container-number=1, com.docker.compose.depends_on=mongo:service_started:false, com.docker.compose.image=sha256:870141b735e7d896bde590765c341cdc64fb6d3284b5f6a81f70ec936e4d0b83, com.docker.compose.oneoff=False, com.docker.compose.project=depends-on, com.docker.compose.project.config_files=C:\Users\owi\pzn-belajar-docker-compose\depends-on\docker-compose.yaml, com.docker.compose.project.working_dir=C:\Users\owi\pzn-belajar-docker-compose\depends-on, com.docker.compose.service=mongo-express, com.docker.compose.version=5.8.1, desktop.docker.io/ports.scheme=v2, desktop.docker.io/ports/8081/tcp=:8081, image=mongo-express:latest, name=mongo-express, signal=15)
+2026-12-12T03:13:17.354649559+07:00 container stop 315e39c4e63f4774bd6b2abb85bbf498d73761706f2ff03eb98e38c697a704a4 (com.docker.compose.config-hash=17db103dec09ad101fb6ded882c52f22ed81c06a827dfa6d12bbf78959b2875b, com.docker.compose.container-number=1, com.docker.compose.depends_on=mongo:service_started:false, com.docker.compose.image=sha256:870141b735e7d896bde590765c341cdc64fb6d3284b5f6a81f70ec936e4d0b83, com.docker.compose.oneoff=False, com.docker.compose.project=depends-on, com.docker.compose.project.config_files=C:\Users\owi\pzn-belajar-docker-compose\depends-on\docker-compose.yaml, com.docker.compose.project.working_dir=C:\Users\owi\pzn-belajar-docker-compose\depends-on, com.docker.compose.service=mongo-express, com.docker.compose.version=5.8.1, desktop.docker.io/ports.scheme=v2, desktop.docker.io/ports/8081/tcp=:8081, image=mongo-express:latest, name=mongo-express)
+2026-12-12T03:13:17.379148159+07:00 container die 315e39c4e63f4774bd6b2abb85bbf498d73761706f2ff03eb98e38c697a704a4 (com.docker.compose.config-hash=17db103dec09ad101fb6ded882c52f22ed81c06a827dfa6d12bbf78959b2875b, com.docker.compose.container-number=1, com.docker.compose.depends_on=mongo:service_started:false, com.docker.compose.image=sha256:870141b735e7d896bde590765c341cdc64fb6d3284b5f6a81f70ec936e4d0b83, com.docker.compose.oneoff=False, com.docker.compose.project=depends-on, com.docker.compose.project.config_files=C:\Users\owi\pzn-belajar-docker-compose\depends-on\docker-compose.yaml, com.docker.compose.project.working_dir=C:\Users\owi\pzn-belajar-docker-compose\depends-on, com.docker.compose.service=mongo-express, com.docker.compose.version=5.8.1, desktop.docker.io/ports.scheme=v2, desktop.docker.io/ports/8081/tcp=:8081, execDuration=133, exitCode=143, image=mongo-express:latest, name=mongo-express)
+2026-12-12T03:13:17.448936358+07:00 container destroy 315e39c4e63f4774bd6b2abb85bbf498d73761706f2ff03eb98e38c697a704a4 (com.docker.compose.config-hash=17db103dec09ad101fb6ded882c52f22ed81c06a827dfa6d12bbf78959b2875b, com.docker.compose.container-number=1, com.docker.compose.depends_on=mongo:service_started:false, com.docker.compose.image=sha256:870141b735e7d896bde590765c341cdc64fb6d3284b5f6a81f70ec936e4d0b83, com.docker.compose.oneoff=False, com.docker.compose.project=depends-on, com.docker.compose.project.config_files=C:\Users\owi\pzn-belajar-docker-compose\depends-on\docker-compose.yaml, com.docker.compose.project.working_dir=C:\Users\owi\pzn-belajar-docker-compose\depends-on, com.docker.compose.service=mongo-express, com.docker.compose.version=5.8.1, desktop.docker.io/ports.scheme=v2, desktop.docker.io/ports/8081/tcp=:8081, image=mongo-express:latest, name=mongo-express)
+
+
+{PANTAU EVENT/LOGS CONTAINER REAL TIME}
