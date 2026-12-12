@@ -1,0 +1,13 @@
+services:
+  nginx-port1:
+    image: nginx:latest
+    container_name: nginx-port1
+    ports: # nyoba long syntax
+      - protocol: tcp # pake prot tcp
+        published: 8080 # port buat laptop kita
+        target: 80 # port buat container
+  nginx-port2:
+    image: nginx:latest
+    container_name: nginx-port2
+    ports: # short syntax
+      - "8081:80" # portBuatLaptopKita:portBuatContainer

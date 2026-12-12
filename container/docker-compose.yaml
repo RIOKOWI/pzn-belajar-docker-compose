@@ -1,0 +1,8 @@
+services:
+  nginx-example: # bebas namain key services, pastikan samakan dengan nama container agar lebih mudah(best practices)
+    container_name: nginx-example # membuat container name sesuai dengan key service di atas
+    image: nginx:latest # image mana yang mau kita download/pake, contoh nginx:latest tag
+  nginx-example2: # bisa buat lebih dari 1 container
+    container_name: nginx-example2
+    image: nginx:latest
+

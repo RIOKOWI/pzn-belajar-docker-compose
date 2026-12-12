@@ -1,0 +1,67 @@
+# versi yaml
+firstName: rio
+middleName: achyar
+lastName: resbob
+
+# translate versi json
+# {
+#   "firstName": "rio",
+#   "middleName": "achyar",
+#   "lastName": "resbob"
+# }
+
+
+# array di yaml
+hobbies:
+  - makan cilok
+  - nonton kdm
+  - dukung persib
+
+# translate array ke json
+# {
+#   "hobbies": [
+#     "makan cilok",
+#     "nonton kdm",
+#     "dukung persib"
+#   ]
+# }
+
+
+# nested object di yaml
+address:
+  city: Tangerang # wajib tamabahin tab kalo mau nested object
+  Province: Banten
+  Rt: 69
+
+# translate nested object ke json
+# {
+#   "address": {
+#     "city": "Tangerang",
+#     "Province": "Banten",
+#     "Rt": 69
+#   }
+# }
+
+
+# array nested object
+wallet: # array
+  - type: cash # object pertama
+    amount: 5000
+  - type: debit # object kedua
+    amount: 50000
+
+
+# translate ke json
+# {
+#   "wallet": [
+#     {
+#       "type": "cash",
+#       "amount": 5000
+#     },
+#     {
+#       "type": "debit",
+#       "amount": 50000
+#     }
+#   ]
+# }
+    

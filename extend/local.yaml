@@ -1,0 +1,6 @@
+services:
+  app: # id
+    environment:
+      - "MODE=local" # custom environment untuk tiap mode app
+  # untuk mode development berbeda cukup extend yang berbeda saja seperti env dll
+
