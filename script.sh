@@ -708,3 +708,93 @@ PS C:\Users\owi\pzn-belajar-docker-compose\health-check> docker compose ps
 NAME      IMAGE          COMMAND                  SERVICE   CREATED          STATUS                      PORTS
 app       golang:1.0.0   "/bin/sh -c 'go run …"   app       59 seconds ago   Up 49 seconds (unhealthy)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
 PS C:\Users\owi\pzn-belajar-docker-compose\health-check> 
+
+
+# EXTEND SERVICE
+PS C:\Users\owi\pzn-belajar-docker-compose\extend> docker compose build
+[+] Building 8.1s (11/11) FINISHED                                                                 
+ => [internal] load local bake definitions                                                    0.0s
+ => => reading from stdin 551B                                                                0.0s
+ => [internal] load build definition from Dockerfile                                          0.1s
+ => [internal] load metadata for docker.io/library/golang:1.18-alpine                         6.2s
+ => [auth] library/golang:pull token for registry-1.docker.io                                 0.0s
+ => [internal] load .dockerignore                                                             0.1s
+ => => transferring context: 2B                                                               0.0s
+ => CACHED [1/3] FROM docker.io/library/golang:1.18-alpine@sha256:77f25981bd57e60a510165f3be  0.0s
+ => [internal] load build context                                                             0.1s
+ => => transferring context: 486B                                                             0.0s
+ => [2/3] RUN mkdir app                                                                       0.7s
+ => [3/3] COPY main.go app                                                                    0.1s
+ => exporting to image                                                                        0.1s
+ => => exporting layers                                                                       0.1s
+ => => writing image sha256:70555b0da602002b5ccfc6d3a25daefc931517e516467a3b93edfdae80d802fc  0.0s
+ => => naming to docker.io/library/golang:1.0.0                                               0.0s
+ => resolving provenance for metadata file                                                    0.0s
+[+] build 1/1
+ ✔ Image golang:1.0.0 Built                                                                    8.4sPS C:\Users\owi\pzn-belajar-docker-compose\extend> docker compose create
+[+] create 2/2
+ ✔ Network extend_default Created                                                              0.1s
+ ✔ Container app          Created                                                              0.1sPS C:\Users\owi\pzn-belajar-docker-compose\extend> docker compose start 
+[+] start 1/1
+ ✔ Container app Started      
+
+ {ITU UNTUK LOCAL DEVELOPMENT}
+
+
+
+
+ PS C:\Users\owi\pzn-belajar-docker-compose\extend> docker compose -f production.yaml create
+[+] create 1/1
+ ! Image golang:1.0.0 manifest for golang:1.0.0 not found: manifest unknown: manifest unknown  2.4s[+] Building 4.3s (10/10) FINISHED                                                                 
+ => [internal] load local bake definitions                                                    0.0s
+ => => reading from stdin 551B                                                                0.0s
+ => [internal] load build definition from Dockerfile                                          0.0s
+ => [internal] load metadata for docker.io/library/golang:1.18-alpine                         3.0s
+ => [internal] load .dockerignore                                                             0.1s
+ => [1/3] FROM docker.io/library/golang:1.18-alpine@sha256:77f25981bd57e60a510165f3be89c901a  0.0s
+ => [internal] load build context                                                             0.0s
+ => CACHED [2/3] RUN mkdir app                                                                0.0s
+ => CACHED [3/3] COPY main.go app                                                             0.0s
+ => exporting to image                                                                        0.0s
+ => => exporting layers                                                                       0.0s
+ => => writing image sha256:70555b0da602002b5ccfc6d3a25daefc931517e516467a3b93edfdae80d802fc  0.0s
+ => => naming to docker.io/library/golang:1.0.0                                               0.0s
+ => resolving provenance for metadata file                                                    0.0s
+[+] create 3/3
+ ✔ Image golang:1.0.0     Built                                                                7.1s ✔ Network extend_default Created                                                              0.2s
+ ✔ Container app          Created                                                              0.2s
+[+] start 1/1
+ ✔ Container app Started  
+
+
+ {UNTUK MODE PRODUCTION}
+
+
+
+ PS C:\Users\owi\pzn-belajar-docker-compose\extend> docker compose down
+[+] down 2/2
+ ✔ Container app          Removed                                                              0.4s
+ ✔ Network extend_default Removed                                                              0.2sPS C:\Users\owi\pzn-belajar-docker-compose\extend> docker compose down
+PS C:\Users\owi\pzn-belajar-docker-compose\extend> docker compose -f dev.yaml create
+[+] create 2/2
+ ✔ Network extend_default Created                                                              0.1s
+ ✔ Container app          Created                                                              0.5sPS C:\Users\owi\pzn-belajar-docker-compose\extend> docker compose start
+[+] start 1/1
+ ✔ Container app Started                                                                       0.4sPS C:\Users\owi\pzn-belajar-docker-compose\extend> 
+
+
+ {ITU UNTUK MODE DEVELOPMENT}
+
+
+
+ PS C:\Users\owi\pzn-belajar-docker-compose\extend> docker compose -f docker-compose.yaml -f dev.yaml create
+[+] create 2/2
+ ✔ Network extend_default Created                                                              0.1s
+ ✔ Container app          Created                                                              0.1sPS C:\Users\owi\pzn-belajar-docker-compose\extend> docker compose -f docker-compose.yaml -f dev.yaml start 
+[+] start 1/1
+ ✔ Container app Started                                                                       0.4sPS C:\Users\owi\pzn-belajar-docker-compose\extend> docker compose -f docker-compose.yaml -f dev.yaml down 
+[+] down 2/2
+ ✔ Container app          Removed                                                              0.4s
+ ✔ Network extend_default Removed                                                              0.3sPS C:\Users\owi\pzn-belajar-docker-compose\extend> 
+
+ {BEST PRACTICE EXTEND SERVICE}
